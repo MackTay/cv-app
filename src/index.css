@@ -1,0 +1,122 @@
+/*
+  Josh's Custom CSS Reset
+  https://www.joshwcomeau.com/css/custom-css-reset/
+*/
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+*:not(dialog) {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}
+
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+p {
+  text-wrap: pretty;
+}
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+h1, form > h2 {
+  text-align: center;
+}
+
+#root, #__next {
+  isolation: isolate;
+}
+
+.preview {
+  width: 80%;
+  margin: 0 auto;
+  box-shadow: 0px 0px 3px 0px #000000;
+}
+
+.form-card {
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0px 0px 3px 0px #000000;
+}
+
+.work-form-card {
+  grid-row: 3 / 6;
+  grid-column: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0px 0px 3px 0px #000000;
+}
+
+.form-inputs {
+  display: flex;
+  gap: 0.3rem;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+}
+
+.input-field {
+  flex-grow: 1;
+  max-width: 85%;
+}
+
+.form-bar {
+  display: grid;
+  grid-template-rows: repeat(5 1fr);
+  grid-template-columns: 1fr 1fr;
+  width: 80%;
+  margin: 1rem auto;
+  gap: 0.5rem;
+}
+
+.add-btn {
+  margin: auto auto 1rem auto;
+}
+
+.responsibilities {
+  display: grid;
+  padding: 0.5rem 1rem;
+}
+
+.preview {
+  margin: 3rem auto;
+  padding: 1.5rem;
+}
+
+.preview > h2 {
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.preview > h3 {
+  text-align: left;
+  padding: 0.5rem;
+}
+
+.contact-preview {
+  text-align: center;
+  margin-bottom: 0.4rem;
+}
