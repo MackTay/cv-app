@@ -4,6 +4,7 @@ import Preview from './components/Preview.jsx'
 import ContactForm from './components/ContactForm.jsx'
 import EdForm from './components/EdForm.jsx'
 import WorkForm from './components/WorkForm.jsx'
+import { parse, format, isValid } from "date-fns";
 
 function App() {
   const [contact, setContact] = useState({
@@ -25,10 +26,44 @@ function App() {
       }
     ]
     );
-  const handleSchool = (e) => setEd( {...ed, school: e.target.value });
-  const handleDegree = (e) => setEd( {...ed, email: e.target.value });
-  const handleGradDate = (e) => setEd( {...ed, phone: e.target.value });
-    
+
+    // addEd adds a school object with empty values onto the state
+    // Also prevents default for button 
+
+  const addEd = (e) => {
+    e.preventDefault();
+    setEd(
+    prev => [ ...prev, {id: prev[prev.length - 1].id + 1, schoolName: '', degree: '', gradDate: ''} ]
+  )};
+
+  const handleSchoolName = (e) => {
+    setEd(prev => prev.map(item =>
+      item.id === prev[prev.length - 1].id ? { ...item, schoolName: e.target.value } : item
+    ));
+  };
+  const handleDegree = (e) => {
+    setEd(prev => prev.map(item =>
+      item.id === prev[prev.length - 1].id ? { ...item, degree: e.target.value } : item
+    ));
+  };
+  const handleGradDate = (e) => {
+    setEd(prev => prev.map(item =>
+      item.id === prev[prev.length - 1].id ? { ...item, gradDate: e.target.value } : item
+    ))
+  };
+
+  const currSchool = ed[ed.length - 1].schoolName;
+  const currDegree = ed[ed.length - 1].degree;
+  const currGradDate = ed[ed.length - 1].gradDate;
+  let gradDateFormatted = '';
+  if (currGradDate) {
+  const date = parse(currGradDate, "yyyy-MM-dd", new Date());
+  
+  if (isValid(date)) {
+    gradDateFormatted = format(date, "MMMM do, yyyy");
+  }
+}
+
 
   return (
     <>
@@ -43,13 +78,23 @@ function App() {
         userPhone={contact.phone}
         phoneChange={handlePhone}
         />
-        <EdForm />
+        <EdForm
+        ed={ed}
+        currSchool={currSchool}
+        schoolNameChange={handleSchoolName}
+        currDegree={currDegree}
+        degreeChange={handleDegree}
+        currGradDate={gradDateFormatted}
+        gradDateChange={handleGradDate}
+        addEd={addEd}
+        />
         <WorkForm />
       </div>
       <Preview
       name={contact.name}
       email={contact.email}
       phone={contact.phone}
+      schools={ed}
       />
     </>
     

@@ -1,12 +1,36 @@
 import { useState } from 'react'
+import { parse, format, isValid } from "date-fns";
 
-export default function Preview({ name, email, phone, school, degree, grad, workName, position, workStart, workEnd, responsibilities }) {
+export default function Preview({ name, email, phone, schools, workName, position, workStart, workEnd, responsibilities }) {
+    const edSection = () => {
+      return (
+        <>
+          {schools.map((school) => {
+            let gradDateFormatted = "";
+            if (school.gradDate) {
+              const date = parse(school.gradDate, "yyyy-MM-dd", new Date());
+              if (isValid(date)) {
+                gradDateFormatted = format(date, "MMMM do, yyyy");
+              }
+            }
+            if (school.name || school.degree) return (
+              <div key={school.id}>
+                <h4>{school.schoolName}</h4>
+                <p>{school.degree}, graduated {gradDateFormatted}</p>
+              </div>
+            );
+          })}
+        </>
+      );
+    };
+
     return (
         <div class="preview">
         <h2>{name}</h2>
         <p class='contact-preview'>Email: {email} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Phone: {phone}</p>
         <h3>Education</h3>
-        <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Similique, rerum, vitae alias illum, a numquam dolor incidunt consequatur esse facilis ex explicabo. Facere delectus eos minus rerum, ut praesentium at!</p>
+            {edSection()}
+        <h3>Work History</h3>
         </div>
     );
 }
