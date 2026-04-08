@@ -36,6 +36,12 @@ function App() {
     prev => [ ...prev, {id: prev[prev.length - 1].id + 1, schoolName: '', degree: '', gradDate: ''} ]
   )};
 
+  // removeEd will remove an entire ed object from the array and from display when called onClick
+
+  const removeEd = (compId) => {
+    setEd(prev => prev.filter(item => item.id !== compId));
+  };
+
   const handleSchoolName = (e) => {
     setEd(prev => prev.map(item =>
       item.id === prev[prev.length - 1].id ? { ...item, schoolName: e.target.value } : item
@@ -95,6 +101,7 @@ function App() {
       email={contact.email}
       phone={contact.phone}
       schools={ed}
+      removeEd={removeEd}
       />
     </>
     

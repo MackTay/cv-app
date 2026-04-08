@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { parse, format, isValid } from "date-fns";
 
-export default function Preview({ name, email, phone, schools, workName, position, workStart, workEnd, responsibilities }) {
+export default function Preview({ name, email, phone, schools, removeEd, workName, position, workStart, workEnd, responsibilities }) {
     const edSection = () => {
       return (
         <>
@@ -13,10 +13,13 @@ export default function Preview({ name, email, phone, schools, workName, positio
                 gradDateFormatted = format(date, "MMMM do, yyyy");
               }
             }
-            if (school.name || school.degree) return (
-              <div key={school.id}>
-                <h4>{school.schoolName}</h4>
-                <p>{school.degree}, graduated {gradDateFormatted}</p>
+            if (school.schoolName || school.degree) return (
+              <div className='school' key={school.id}>
+                <div>
+                  <h4>{school.schoolName}</h4>
+                  <p>{school.degree}, graduated {gradDateFormatted}</p>
+                </div>
+                <button onClick={() => removeEd(school.id)} className='remove-ed'>Remove Section</button>
               </div>
             );
           })}
