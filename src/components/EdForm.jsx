@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export default function EdForm( { ed, currSchool, schoolNameChange, currDegree, degreeChange, currGradDate, gradDateChange, addEd } ) { // need to add all the necessary arguments here and to the same component inside Preview
+export default function EdForm( { currSchool, schoolNameChange, currDegree, degreeChange, currGradDate, gradDateChange, addEd } ) { // need to add all the necessary arguments here and to the same component inside Preview
 
     return (
             <form className="form-card" action="">
@@ -19,7 +19,7 @@ export default function EdForm( { ed, currSchool, schoolNameChange, currDegree, 
                     <label for='grad'>Graduation Date:</label>
                     <input value={currGradDate} onChange={gradDateChange} class='input-field' type="date" id='grad' name='grad-date' />
                 </div>
-                <button onClick={addEd} className='add-btn'>Add Another!</button>
+                <button onClick={addEd} className='add-btn'>Confirm it!</button>
             </form>
     );
 }

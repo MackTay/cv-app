@@ -122,13 +122,13 @@ h1, form > h2 {
   margin-bottom: 0.4rem;
 }
 
-.school {
+.sub-section {
   display: flex;
   justify-content: space-between;
   width: auto;
   margin-bottom: 1rem;
 }
 
-.remove-ed {
+.remove-btn {
   height: 70%;
 }

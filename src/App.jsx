@@ -61,15 +61,68 @@ function App() {
   const currSchool = ed[ed.length - 1].schoolName;
   const currDegree = ed[ed.length - 1].degree;
   const currGradDate = ed[ed.length - 1].gradDate;
-  let gradDateFormatted = '';
-  if (currGradDate) {
-  const date = parse(currGradDate, "yyyy-MM-dd", new Date());
-  
-  if (isValid(date)) {
-    gradDateFormatted = format(date, "MMMM do, yyyy");
-  }
-}
 
+// Everything required for work section state
+
+const [work, setWork] = useState(
+    [
+      {
+        id: 0,
+        workPlace: '',
+        position: '',
+        workStart: '',
+        workEnd: '',
+        duties: ''
+      }
+    ]
+    );
+
+    // addWork adds a work object with empty values onto the state
+    // Also prevents default for button 
+
+  const addWork = (e) => {
+    e.preventDefault();
+    setWork(
+    prev => [ ...prev, {id: prev[prev.length - 1].id + 1, workPlace: '', position: '', workStart: '', workEnd: '', duties: ''} ]
+  )};
+
+  // removeWork will remove an entire work object from the array and from display when called onClick
+
+  const removeWork = (compId) => {
+    setWork(prev => prev.filter(item => item.id !== compId));
+  };
+
+  const handleWorkPlace = (e) => {
+    setWork(prev => prev.map(item =>
+      item.id === prev[prev.length - 1].id ? { ...item, workPlace: e.target.value } : item
+    ));
+  };
+  const handlePosition = (e) => {
+    setWork(prev => prev.map(item =>
+      item.id === prev[prev.length - 1].id ? { ...item, position: e.target.value } : item
+    ));
+  };
+  const handleWorkStart = (e) => {
+    setWork(prev => prev.map(item =>
+      item.id === prev[prev.length - 1].id ? { ...item, workStart: e.target.value } : item
+    ))
+  };
+  const handleWorkEnd = (e) => {
+    setWork(prev => prev.map(item =>
+      item.id === prev[prev.length - 1].id ? { ...item, workEnd: e.target.value } : item
+    ))
+  };
+  const handleDuties = (e) => {
+    setWork(prev => prev.map(item =>
+      item.id === prev[prev.length - 1].id ? { ...item, duties: e.target.value } : item
+    ));
+  };
+
+  const currWorkPlace = work[work.length - 1].workPlace;
+  const currPosition = work[work.length - 1].position;
+  const currWorkStart = work[work.length - 1].workStart;
+  const currWorkEnd = work[work.length - 1].workEnd;
+  const currDuties = work[work.length - 1].duties;
 
   return (
     <>
@@ -85,7 +138,6 @@ function App() {
         phoneChange={handlePhone}
         />
         <EdForm
-        ed={ed}
         currSchool={currSchool}
         schoolNameChange={handleSchoolName}
         currDegree={currDegree}
@@ -94,7 +146,19 @@ function App() {
         gradDateChange={handleGradDate}
         addEd={addEd}
         />
-        <WorkForm />
+        <WorkForm
+        currWorkPlace={currWorkPlace}
+        workPlaceChange={handleWorkPlace}
+        currPosition={currPosition}
+        positionChange={handlePosition}
+        currWorkStart={currWorkStart}
+        workStartChange={handleWorkStart}
+        currWorkEnd={currWorkEnd}
+        workEndChange={handleWorkEnd}
+        currDuties={currDuties}
+        dutiesChange={handleDuties}
+        addWork={addWork}
+        />
       </div>
       <Preview
       name={contact.name}
@@ -102,6 +166,8 @@ function App() {
       phone={contact.phone}
       schools={ed}
       removeEd={removeEd}
+      workPlaces={work}
+      removeWork={removeWork}
       />
     </>
     
