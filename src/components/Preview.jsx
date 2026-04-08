@@ -32,8 +32,9 @@ export default function Preview({ name, email, phone, schools, removeEd, workNam
         <h2>{name}</h2>
         <p class='contact-preview'>Email: {email} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Phone: {phone}</p>
         <h3>Education</h3>
-            {edSection()}
+          {edSection()}
         <h3>Work History</h3>
+          
         </div>
     );
 }

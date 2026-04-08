@@ -17,7 +17,7 @@ export default function EdForm( { ed, currSchool, schoolNameChange, currDegree, 
 
                 <div className='form-inputs'>
                     <label for='grad'>Graduation Date:</label>
-                    <input currGradDate={currGradDate} onChange={gradDateChange} class='input-field' type="date" id='grad' name='grad-date' />
+                    <input value={currGradDate} onChange={gradDateChange} class='input-field' type="date" id='grad' name='grad-date' />
                 </div>
                 <button onClick={addEd} className='add-btn'>Add Another!</button>
             </form>

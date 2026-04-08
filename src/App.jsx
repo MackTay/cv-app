@@ -90,7 +90,7 @@ function App() {
         schoolNameChange={handleSchoolName}
         currDegree={currDegree}
         degreeChange={handleDegree}
-        currGradDate={gradDateFormatted}
+        currGradDate={currGradDate}
         gradDateChange={handleGradDate}
         addEd={addEd}
         />
