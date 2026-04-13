@@ -25,9 +25,9 @@ export default function WorkForm({ currWorkPlace, workPlaceChange, currPosition,
                     <input value={currWorkEnd} onChange={workEndChange} class='input-field' type="date" id='end' name='end-date' />
                 </div>
 
-                <div className='responsibilities'>
-                    <label for='responsibilities'>Responsibilities:</label>
-                    <textarea value={currDuties} onChange={dutiesChange} id='phone' name='responsibilities' rows='4' cols='50' />
+                <div className='duties'>
+                    <label for='duties'>Duties:</label>
+                    <textarea value={currDuties} onChange={dutiesChange} id='phone' name='duties' rows='4' cols='50' />
                 </div>
                 <button onClick={addWork} className='add-btn'>Confirm it!</button>
             </form>
